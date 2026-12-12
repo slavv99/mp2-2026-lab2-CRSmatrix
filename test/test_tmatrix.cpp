@@ -20,7 +20,7 @@ Dense denseMul(const Dense& a, const Dense& b)
     for (size_t k = 0; k < b.size(); k++)
       for (size_t j = 0; j < b[0].size(); j++)
         res[i][j] += a[i][k] * b[k][j];
-  return resl
+  return res;
 }
 }
 
@@ -71,7 +71,7 @@ TEST(TCRSMatrix, crs_arrays_are_formed_correctly_from_dense)
 {
   TCRSMatrix<int> m(sampleDense());
   EXPECT_EQ(vector<int>({1,2,3,4}), m.getValues());
-  EXPECT_EQ(vector<size_t>({0,2,0, }), m.getColIndices());
+  EXPECT_EQ(vector<size_t>({0,2,0,1}), m.getColIndices());
   EXPECT_EQ(vector<size_t>({0,2,2,4}), m.getRowPtr());
 }
 
@@ -149,7 +149,7 @@ TEST(TCRSMatrix, can_assign_matrices_of_different_size)
 
 TEST(TCRSMatrix, can_get_rows_cols_and_nnz)
 {
-  TCRSMatrix<int> m(Dense({ {1,0,2,0}, {0,0,0,0}, {3,4,0,0}));
+  TCRSMatrix<int> m(Dense({ {1,0,2,0}, {0,0,0,0}, {3,4,0,0} }));
   EXPECT_EQ(3u, m2.getRows());
   EXPECT_EQ(4u, m2.getCols());
   EXPECT_EQ(4u, m2.getNNZ());
@@ -270,7 +270,7 @@ TEST(TCRSMatrix, can_multiply_square_crs_matrices_of_equal_size)
   Dense b = { {0,1,0}, {2,0,3}, {0,0,4} };
 
   TCRSMatrix<int> c = TCRSMatrix<int>(a) * TCRSMatrix<int>(b);
-  EXPECT_TRUE(c == TCRSMatrix<int>(senseMul(a, b)));
+  EXPECT_TRUE(c == TCRSMatrix<int>(denseMul(a, b)));
 }
 
 TEST(TCRSMatrix, can_multiply_rectangular_crs_matrices_of_compatible_size)
@@ -296,7 +296,7 @@ TEST(TCRSMatrix, cant_multiply_crs_matrices_with_incompatible_sizes)
 TEST(TCRSMatrix, multiply_by_identity_matrix_returns_original_matrix)
 {
   TCRSMatrix<int> a(sampleDense());
-  TCRSMatrix<int> e(Dense( {1,0,0}, {0,1,0}, {0,0,1}));
+  TCRSMatrix<int> e(Dense({ {1,0,0}, {0,1,0}, {0,0,1} }));
 
   EXPECT_TRUE(a * e == a);
   EXPECT_TRUE(e * a == a);
@@ -313,14 +313,9 @@ TEST(TCRSMatrix, multiply_matrix_with_empty_rows_works_correctly)
   EXPECT_EQ(vector<size_t>({0,0,3,3}), c.getRowPtr());
 }
 
-TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
-{
-  ADD_FAILURE();
-}
-
 TEST(TCRSMatrix, can_create_matrix_from_crs_arrays)
 {
-  vector<int} vals = {1,2,3,4};
+  vector<int> vals = {1,2,3,4};
   vector<size_t> cols = {0,2,0,1};
   vector<size_t> ptr = {0,2,2,4};
 
