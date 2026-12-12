@@ -71,7 +71,7 @@ public:
           if (!isZero(dense[i][j]))
           {
             values.push_back(dense[i][j]);
-            cols_index.push_back(j);
+            col_index.push_back(j);
           }
         }
         row_ptr[i + 1] = values.size();
@@ -135,7 +135,7 @@ public:
   {
     if (i >= rows || j >= cols)
       throw out_of_range("error");
-    for (int k = row_ptr[i]; k < row_ptr[i + 1]; k++){
+    for (size_t = row_ptr[i]; k < row_ptr[i + 1]; k++){
       if (col_index[k] == j) {
         return values[k];
       }
@@ -192,7 +192,7 @@ public:
     vector<T> res (rows, T(0));
     for (size_t i = 0; i < rows; i++)
     {
-      Tsum = T(0);
+      T sum = T(0);
       for (size_t k = row_ptr[i]; k < row_ptr[i + 1]; k++)
         sum += values[k] * v[col_index[k]];
       res[i] = sum;
